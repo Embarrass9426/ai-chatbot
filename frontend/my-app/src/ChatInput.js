@@ -5,6 +5,7 @@ function ChatInput({ onSend }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    // Prevents the default form submission behavior which would refresh the page
     if (inputText.trim()) {
       onSend(inputText);
       setInputText('');
@@ -22,6 +23,7 @@ function ChatInput({ onSend }) {
               setInputText(e.target.value);
               e.target.style.height = 'auto';
               e.target.style.height = e.target.scrollHeight + 'px';
+              // This dynamically adjusts the height of the textarea based on content by passing e.target.value to setInputText to let React manage the state
             }}
             placeholder="Type your message..."
             rows={1}

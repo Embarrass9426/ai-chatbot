@@ -5,6 +5,8 @@ function SystemPromptEditor({ value, onChange }) {
     <div className="system-prompt-container">
       <textarea
         className="system-prompt"
+        // value is a controlled component
+        // it reflects the current system prompt and updates on change
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder="Set system prompt..."

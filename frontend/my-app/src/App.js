@@ -54,6 +54,10 @@ function App() {
 
   const handleSend = (text) => {
     const newMessages = [...messages, { text, sender: 'user' }];
+    // ...messages is an array of previous messages
+    // ... is a spread operator that expands the array into individual elements
+    // we create a new array with the new user message added
+    // { text, sender: 'user' } is an object representing the new message
     setMessages(newMessages);
     fetchAiResponse(newMessages, systemPrompt);
   };
@@ -68,6 +72,8 @@ function App() {
         body: JSON.stringify({
           messages: updatedMessages,
           systemPrompt: currentPrompt,
+          // updatedMessages includes the latest user message
+          // we need to include the system prompt as well
         }),
       });
       const data = await response.json();
@@ -84,7 +90,11 @@ function App() {
       <p>What's on your mind?</p>
       <MessageList messages={messages} />
       <ChatInput onSend={handleSend} />
+      // onSend is a prop that takes a function to handle sending messages
+      // we pass handleSend which updates messages and fetches AI response
       <SystemPromptEditor value={systemPrompt} onChange={setSystemPrompt} />
+      // value is the current system prompt
+      // onChange updates the system prompt when edited
     </div>
   );
 }
