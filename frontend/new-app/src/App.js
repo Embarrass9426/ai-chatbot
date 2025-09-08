@@ -89,12 +89,14 @@ function App() {
     <div className="app">
       <p>What's on your mind?</p>
       <MessageList messages={messages} />
-      <ChatInput onSend={handleSend} />
+      <ChatInput onSend={handleSend} 
       // onSend is a prop that takes a function to handle sending messages
       // we pass handleSend which updates messages and fetches AI response
-      <SystemPromptEditor value={systemPrompt} onChange={setSystemPrompt} />
+      />
+      <SystemPromptEditor value={systemPrompt} onChange={setSystemPrompt} 
       // value is the current system prompt
       // onChange updates the system prompt when edited
+      />
     </div>
   );
 }
